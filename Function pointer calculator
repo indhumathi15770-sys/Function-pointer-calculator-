@@ -1,0 +1,25 @@
+#include <stdio.h>
+
+int add(int a, int b) { return a + b; }
+int sub(int a, int b) { return a - b; }
+int mul(int a, int b) { return a * b; }
+int divide(int a, int b) { return b != 0 ? a / b : 0; }
+
+int main() {
+    int choice, x, y;
+    int (*op[4])(int, int) = {add, sub, mul, divide};
+
+    printf("1.Add 2.Subtract 3.Multiply 4.Divide\n");
+    printf("Enter choice: ");
+    scanf("%d", &choice);
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &x, &y);
+
+    if (choice >= 1 && choice <= 4)
+        printf("Result = %d\n", op[choice-1](x, y));
+    else
+        printf("Invalid choice\n");
+
+    return 0;
+}
